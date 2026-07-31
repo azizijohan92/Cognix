@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cognix - Premium Educational Platform Blueprint</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Alpine.js for interactivity -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#4F46E5', // Indigo
+                            green: '#10B981', // Emerald
+                            orange: '#F59E0B', // Amber
+                            pink: '#EC4899', // Pink
+                            light: '#F3F4F6',
+                            dark: '#1F2937'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #f8fafc; }
+        .mobile-frame {
+            width: 375px;
+            height: 812px;
+            border: 12px solid #1e293b;
+            border-radius: 40px;
+            overflow: hidden;
+            position: relative;
+            background: #f0fdfa;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+    </style>
+</head>
+<body class="text-gray-800 font-sans" x-data="{ tab: 'app' }">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-brain text-brand-blue text-3xl"></i>
+                    <span class="font-black text-2xl tracking-tight text-brand-blue">Cognix</span>
+                </div>
+                <div class="hidden md:flex space-x-4">
+                    <button @click="tab = 'app'" :class="tab === 'app' ? 'bg-brand-blue text-white' : 'text-gray-600 hover:bg-gray-100'" class="px-4 py-2 rounded-xl font-bold transition">App Prototype</button>
+                    <button @click="tab = 'product'" :class="tab === 'product' ? 'bg-brand-blue text-white' : 'text-gray-600 hover:bg-gray-100'" class="px-4 py-2 rounded-xl font-bold transition">Product & UI</button>
+                    <button @click="tab = 'tech'" :class="tab === 'tech' ? 'bg-brand-blue text-white' : 'text-gray-600 hover:bg-gray-100'" class="px-4 py-2 rounded-xl font-bold transition">Tech & Data</button>
+                    <button @click="tab = 'business'" :class="tab === 'business' ? 'bg-brand-blue text-white' : 'text-gray-600 hover:bg-gray-100'" class="px-4 py-2 rounded-xl font-bold transition">Business & GTM</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- SECTION 1: APP PROTOTYPE -->
+        <div x-show="tab === 'app'" class="flex flex-col lg:flex-row gap-12 items-center justify-center">
+            
+            <!-- Left: Context -->
+            <div class="max-w-xl text-center lg:text-left">
+                <h1 class="text-4xl font-black text-gray-900 mb-4">Meet Cognix. <br><span class="text-brand-blue">Learning meets Play.</span></h1>
+                <p class="text-lg text-gray-600 mb-8 font-medium">A premium, Apple-quality educational ecosystem for US children aged 4-12. Powered by Adaptive AI, featuring complete curriculums, and packed with gamification.</p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                        <i class="fa-solid fa-robot text-brand-orange text-2xl mb-2"></i>
+                        <h3 class="font-bold">AI Tutor</h3>
+                        <p class="text-sm text-gray-500">Personalized adaptive paths</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                        <i class="fa-solid fa-shield-halved text-brand-green text-2xl mb-2"></i>
+                        <h3 class="font-bold">COPPA Safe</h3>
+                        <p class="text-sm text-gray-500">100% ad-free & secure</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Interactive Mobile Frame -->
+            <div class="mobile-frame bg-[#F3F4F6] flex flex-col">
+                <!-- Status Bar -->
+                <div class="h-6 w-full flex justify-between items-center px-6 pt-2 text-[10px] font-bold text-gray-800 absolute top-0 z-10">
+                    <span>9:41</span>
+                    <div class="flex gap-1">
+                        <i class="fa-solid fa-signal"></i>
+                        <i class="fa-solid fa-wifi"></i>
+                        <i class="fa-solid fa-battery-full"></i>
+                    </div>
+                </div>
+
+                <!-- App Content (Scrollable) -->
+                <div class="flex-1 overflow-y-auto hide-scrollbar pt-10 pb-24 px-5">
+                    
+                    <!-- Header: Profile & Currency -->
+                    <div class="flex justify-between items-center mb-6">
+                        <div class="flex items-center gap-3">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="Avatar" class="w-12 h-12 bg-white rounded-full shadow-sm border-2 border-brand-blue">
+                            <div>
+                                <h2 class="font-black text-lg text-gray-800 leading-tight">Hi, Leo!</h2>
+                                <p class="text-xs text-brand-orange font-bold"><i class="fa-solid fa-fire"></i> 14 Day Streak</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <div class="bg-white px-3 py-1 rounded-full shadow-sm flex items-center gap-1 font-bold text-sm text-yellow-500">
+                                <i class="fa-solid fa-coins"></i> 450
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Mascot Hero -->
+                    <div class="bg-gradient-to-r from-brand-blue to-indigo-500 rounded-3xl p-5 text-white mb-6 shadow-lg relative overflow-hidden">
+                        <div class="relative z-10 w-2/3">
+                            <h3 class="font-black text-xl mb-1">Ready for Math?</h3>
+                            <p class="text-sm mb-3 opacity-90">Cogni recommends Fraction basics today!</p>
+                            <button class="bg-white text-brand-blue font-bold px-4 py-2 rounded-xl text-sm shadow-sm hover:scale-105 transition">Start Lesson</button>
+                        </div>
+                        <!-- Mascot Illustration (CSS placeholder) -->
+                        <div class="absolute right-[-10px] bottom-[-10px] text-[80px] opacity-90">
+                            🤖
+                        </div>
+                    </div>
+
+                    <!-- Daily Goals -->
+                    <div class="mb-6">
+                        <h4 class="font-bold text-gray-700 mb-3">Today's Progress</h4>
+                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                            <div class="flex justify-between text-sm font-bold mb-2">
+                                <span class="text-gray-600">Daily XP</span>
+                                <span class="text-brand-blue">120 / 200 XP</span>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-3">
+                                <div class="bg-brand-blue h-3 rounded-full" style="width: 60%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Learning Paths (Grid) -->
+                    <h4 class="font-bold text-gray-700 mb-3">Explore Subjects</h4>
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-white p-4 rounded-3xl shadow-sm border border-gray-100 text-center flex flex-col items-center">
+                            <div class="w-14 h-14 rounded-2xl bg-blue-100 text-brand-blue flex items-center justify-center text-2xl mb-2">
+                                <i class="fa-solid fa-calculator"></i>
+                            </div>
+                            <h5 class="font-black text-gray-800">Math</h5>
+                            <p class="text-xs text-gray-500">Level 4</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-3xl shadow-sm border border-gray-100 text-center flex flex-col items-center">
+                            <div class="w-14 h-14 rounded-2xl bg-pink-100 text-brand-pink flex items-center justify-center text-2xl mb-2">
+                                <i class="fa-solid fa-book-open"></i>
+                            </div>
+                            <h5 class="font-black text-gray-800">Reading</h5>
+                            <p class="text-xs text-gray-500">Level 3</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-3xl shadow-sm border border-gray-100 text-center flex flex-col items-center">
+                            <div class="w-14 h-14 rounded-2xl bg-green-100 text-brand-green flex items-center justify-center text-2xl mb-2">
+                                <i class="fa-solid fa-flask"></i>
+                            </div>
+                            <h5 class="font-black text-gray-800">Science</h5>
+                            <p class="text-xs text-gray-500">Level 2</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-3xl shadow-sm border border-gray-100 text-center flex flex-col items-center">
+                            <div class="w-14 h-14 rounded-2xl bg-orange-100 text-brand-orange flex items-center justify-center text-2xl mb-2">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <h5 class="font-black text-gray-800">Coding</h5>
+                            <p class="text-xs text-gray-500">Level 1</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Navigation Menu (Glassmorphism) -->
+                <div class="absolute bottom-0 w-full glass pb-6 pt-3 px-6 flex justify-between items-center rounded-t-3xl">
+                    <button class="flex flex-col items-center text-brand-blue">
+                        <i class="fa-solid fa-house text-xl mb-1"></i>
+                        <span class="text-[10px] font-bold">Home</span>
+                    </button>
+                    <button class="flex flex-col items-center text-gray-400 hover:text-brand-blue">
+                        <i class="fa-solid fa-gamepad text-xl mb-1"></i>
+                        <span class="text-[10px] font-bold">Games</span>
+                    </button>
+                    <!-- Floating Center Action -->
+                    <button class="w-14 h-14 rounded-full bg-gradient-to-r from-brand-orange to-yellow-400 text-white shadow-lg shadow-orange-300 flex items-center justify-center transform -translate-y-4 border-4 border-[#f0fdfa]">
+                        <i class="fa-solid fa-robot text-2xl"></i>
+                    </button>
+                    <button class="flex flex-col items-center text-gray-400 hover:text-brand-blue">
+                        <i class="fa-solid fa-trophy text-xl mb-1"></i>
+                        <span class="text-[10px] font-bold">Awards</span>
+                    </button>
+                    <button class="flex flex-col items-center text-gray-400 hover:text-brand-blue">
+                        <i class="fa-solid fa-users text-xl mb-1"></i>
+                        <span class="text-[10px] font-bold">Parents</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: PRODUCT & UI DESIGN -->
+        <div x-show="tab === 'product'" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-fade-in" style="display: none;">
+            <!-- Brand Identity -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <h3 class="text-xl font-black text-brand-blue border-b pb-2 mb-4">1. Brand Identity</h3>
+                <ul class="space-y-3 text-sm text-gray-600">
+                    <li><strong class="text-gray-900">Name:</strong> Cognix</li>
+                    <li><strong class="text-gray-900">Target:</strong> US Children (4-12 yrs)</li>
+                    <li><strong class="text-gray-900">Mascot:</strong> Cogni (A cute, friendly AI brain-robot that acts as a guide/tutor).</li>
+                    <li><strong class="text-gray-900">Personality:</strong> Fun, Smart, Safe, Interactive.</li>
+                    <li><strong class="text-gray-900">Vibe:</strong> Premium Apple-quality meets Disney/Pixar charm.</li>
+                </ul>
+            </div>
+            
+            <!-- Logo Concept -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <h3 class="text-xl font-black text-brand-blue border-b pb-2 mb-4">2. Logo Concept</h3>
+                <p class="text-sm text-gray-600 mb-2">A minimalist, rounded-edge brain icon integrated with subtle robotic elements (like tiny friendly antennas). It incorporates the primary indigo and secondary emerald colors.</p>
+                <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-emerald-400 rounded-2xl flex items-center justify-center text-white text-3xl shadow-lg mt-4 mx-auto">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+            </div>
+
+            <!-- Color Palette & Typography -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <h3 class="text-xl font-black text-brand-blue border-b pb-2 mb-4">3 & 4. Colors & Typography</h3>
+                <div class="flex gap-2 mb-4">
+                    <div class="w-8 h-8 rounded-full bg-[#4F46E5]" title="Primary"></div>
+                    <div class="w-8 h-8 rounded-full bg-[#10B981]" title="Secondary"></div>
+                    <div class="w-8 h-8 rounded-full bg-[#F59E0B]" title="Accent"></div>
+                    <div class="w-8 h-8 rounded-full bg-[#EC4899]" title="Highlight"></div>
+                </div>
+                <p class="text-sm text-gray-600"><strong>Primary Font:</strong> Nunito (Friendly, rounded, highly legible for young readers).</p>
+                <p class="text-sm text-gray-600"><strong>Secondary Font:</strong> Quicksand (For numerical data & parent dashboard).</p>
+            </div>
+
+            <!-- UI Design System -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 lg:col-span-3">
+                <h3 class="text-xl font-black text-brand-blue border-b pb-2 mb-4">5 - 9. UI System & User Flow</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-gray-600">
+                    <div>
+                        <strong class="text-gray-900 block mb-1">Design Language:</strong>
+                        <ul class="list-disc pl-4 space-y-1">
+                            <li>Glassmorphism & Soft drop shadows.</li>
+                            <li>Large touch targets (min 48x48px).</li>
+                            <li>Skeuomorphic gaming elements (coins, chests).</li>
+                            <li>Dark/Light mode support.</li>
+                            <li>No sharp edges (fully rounded interfaces).</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <strong class="text-gray-900 block mb-1">Onboarding Flow:</strong>
+                        <ol class="list-decimal pl-4 space-y-1">
+                            <li>Welcome Animation (Cogni waves).</li>
+                            <li>Parent Gate (Math puzzle to verify adult).</li>
+                            <li>Account & Profile setup (Age/Grade).</li>
+                            <li>AI Skill Assessment (3-min mini-game).</li>
+                            <li>Personalized Curriculum Generation.</li>
+                        </ol>
+                    </div>
+                    <div>
+                        <strong class="text-gray-900 block mb-1">App Navigation:</strong>
+                        <ul class="list-disc pl-4 space-y-1">
+                            <li><strong>Home:</strong> Daily goals, streak, subjects.</li>
+                            <li><strong>Games:</strong> Sandbox mode, mini-games.</li>
+                            <li><strong>AI Tutor (Center):</strong> Voice-activated help.</li>
+                            <li><strong>Awards:</strong> Avatar shop, virtual house.</li>
+                            <li><strong>Parents:</strong> Analytics, settings, reports.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: TECH & DATA -->
+        <div x-show="tab === 'tech'" class="grid grid-cols-1 md:grid-cols-2 gap-6 animate-fade-in" style="display: none;">
+            
+            <!-- Technical Architecture -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <h3 class="text-xl font-black text-brand-blue border-b pb-2 mb-4">11 - 13. Architecture & AI Workflow</h3>
+                <ul class="space-y-3 text-sm text-gray-600">
+                    <li><strong class="text-gray-900">Frontend:</strong> React Native (Expo) for iOS, Android, and Tablet cross-platform deployment.</li>
+                    <li><strong class="text-gray-900">Backend:</strong> Node.js with Express & GraphQL API.</li>
+                    <li><strong class="text-gray-900">Database (Firebase):</strong> Realtime DB (Real-time multiplayer games), Firestore (User profiles, progress tracking, analytics).</li>
+                    <li><strong class="text-gray-900">AI Integration:</strong> OpenAI GPT-4o API (for personalized interactive storytelling and Math Solver explanations). Whisper API (for Pronunciation Coach).</li>
+                    <li><strong class="text-gray-900">Offline Sync:</strong> SQLite local caching mapping to Firebase offline persistence.</li>
+                </ul>
+            </div>
+
+            <!-- Security & Privacy -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <h3 class="text-xl font-black text-brand-blue border-b pb-2 mb-4">25. Security & COPPA</h3>
+                <ul class="space-y-3 text-sm text-gray-600">
+                    <li><strong class="text-gray-900">COPPA Compliant:</strong> Zero PII (Personally Identifiable Information) collected from children. Parent emails hashed.</li>
+                    <li><strong class="text-gray-900">Ad-Free:</strong> 100% enclosed ecosystem. No external links without parental gate.</li>
+                    <li><strong class="text-gray-900">Content Moderation:</strong> AI-filtered inputs to prevent negative language during open-ended writing tasks.</li>
+                </ul>
+            </div>
+
+            <!-- Firebase Config Code Block -->
+            <div class="bg-[#1e293b] p-6 rounded-2xl shadow-sm lg:col-span-2">
+                <h3 class="text-xl font-black text-white border-b border-gray-700 pb-2 mb-4">Firebase Initialization Config</h3>
+                <pre class="text-green-400 text-xs md:text-sm overflow-x-auto font-mono">
+import { initializeApp } from "firebase/app";
+import { getDatabase } from "firebase/database";
+import { getAuth } from "firebase/auth";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAnUqI83W4IWLyDdFqWE8HZKIV2QlmGyNA",
+  authDomain: "project-2-f84a9.firebaseapp.com",
+  databaseURL: "https://project-2-f84a9-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "project-2-f84a9",
+  storageBucket: "project-2-f84a9.firebasestorage.app",
+  messagingSenderId: "466325591738",
+  appId: "1:466325591738:web:aac6e2e03ae53fde2e5483"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const auth = getAuth(app);
+// Core infrastructure is ready for scale.
+                </pre>
+            </div>
+        </div>
+
+        <!-- SECTION 4: BUSINESS & GTM -->
+        <div x-show="tab === 'business'" class="grid grid-cols-1 md:grid-cols-2 gap-6 animate-fade-in" style="display: none;">
+            
+            <!-- Monetization Strategy -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <h3 class="text-xl font-black text-brand-blue border-b pb-2 mb-4">19. Monetization</h3>
+                <div class="space-y-4 text-sm text-gray-600">
+                    <div class="bg-gray-50 p-4 rounded-xl">
+                        <strong class="text-gray-900 text-base">Freemium Model</strong>
+                        <p class="mt-1">Free Version: 3 lessons/day, basic games, no AI tutor, basic parent reports.</p>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                        <strong class="text-brand-blue text-base">Cognix+ Premium</strong>
+                        <p class="mt-1">$9.99/mo or $79.99/yr. Unlimited everything, AI Homework Helper, Advanced Analytics, printable worksheets, multiple child profiles.</p>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-xl border border-green-100">
+                        <strong class="text-brand-green text-base">Cognix for Schools</strong>
+                        <p class="mt-1">B2B SaaS. District-level pricing. Includes Teacher Dashboard & classroom management tools.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Marketing & ASO -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <h3 class="text-xl font-black text-brand-blue border-b pb-2 mb-4">20 - 23. ASO & Roadmap</h3>
+                <ul class="space-y-3 text-sm text-gray-600">
+                    <li><strong class="text-gray-900">ASO Keywords:</strong> Educational games for kids, AI math tutor, homeschool curriculum, learn to read, phonics apps, child safe games.</li>
+                    <li><strong class="text-gray-900">Marketing:</strong> Influencer marketing via 'Mommy Bloggers' / TikTok Parenting accounts. Pinterest Ads for homeschool printables.</li>
+                    <li><strong class="text-gray-900">Launch Plan:</strong> Beta testing with 500 homeschool families -> Soft launch in US Midwest -> National App Store feature pitch.</li>
+                    <li><strong class="text-gray-900">12-Month Roadmap:</strong> Q1: Core Math & Reading. Q2: Teacher Dashboard. Q3: Multiplayer 'Boss Challenges'. Q4: Generative AI Custom Storybooks.</li>
+                </ul>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t mt-12 py-8 text-center text-sm text-gray-500">
+        <p>© 2026 Cognix Blueprint. Built in a single HTML file by Gemini.</p>
+    </footer>
+
+    <!-- Firebase SDK Implementation (Invisible runtime) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        
+        const firebaseConfig = {
+            apiKey: "AIzaSyAnUqI83W4IWLyDdFqWE8HZKIV2QlmGyNA",
+            authDomain: "project-2-f84a9.firebaseapp.com",
+            databaseURL: "https://project-2-f84a9-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "project-2-f84a9",
+            storageBucket: "project-2-f84a9.firebasestorage.app",
+            messagingSenderId: "466325591738",
+            appId: "1:466325591738:web:aac6e2e03ae53fde2e5483"
+        };
+
+        try {
+            const app = initializeApp(firebaseConfig);
+            console.log("Firebase initialized successfully for Cognix.");
+        } catch(e) {
+            console.error("Firebase init error:", e);
+        }
+    </script>
+</body>
+</html>
